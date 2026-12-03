@@ -13,7 +13,7 @@ body {
   margin: 0;
   background: #f8f9fc;
   font-family: Arial, sans-serif;
-  color: #304b75;
+  color: #2450a4;
 }
 
 .warning {
@@ -26,8 +26,9 @@ body {
 }
 
 .logo { text-align: center; margin: 55px 0 20px; }
-.logo h1 { color: #101080; font-size: 34px; margin: 0; }
-.logo p { margin: 0; font-size: 22px; font-weight: bold; }
+.logo .brand { color: #2450a4; font-size: 12px; margin: 0 0 6px; letter-spacing: 1px; }
+.logo h1 { color: #2450a4; font-size: 46px; font-weight: 900; margin: 0; letter-spacing: 2px; }
+.logo p { margin: 0; font-size: 22px; font-weight: bold; color: #2450a4; }
 
 .login-box {
   background: white;
@@ -39,13 +40,14 @@ body {
   padding: 25px;
 }
 
-h3 { text-align: center; margin-bottom: 30px; }
+h3 { text-align: center; margin-bottom: 30px; color: #2450a4; }
 
 label {
   display: block;
   margin: 15px 0 8px;
   font-size: 13px;
   font-weight: bold;
+  color: #2450a4;
 }
 
 input {
@@ -54,10 +56,11 @@ input {
   border: 1px solid #ddd;
   border-radius: 6px;
   outline: none;
+  color: #5a3a1a;
 }
 input:focus { border-color: #2450a4; }
 
-.show { margin-top: 12px; font-size: 12px; }
+.show { margin-top: 12px; font-size: 12px; color: #304b75; }
 
 button {
   width: 100%;
@@ -66,7 +69,7 @@ button {
   color: white;
   border: none;
   border-radius: 6px;
-  margin-top: 35px;
+  margin-top: 20px;
   font-weight: bold;
   cursor: pointer;
 }
@@ -75,7 +78,7 @@ button:disabled { opacity: 0.85; cursor: not-allowed; }
 .result {
   display: none;
   background: #e8f5e9;
-  color: #205b30;
+  color: #2450a4;
   padding: 15px;
   border-radius: 8px;
   margin-top: 20px;
@@ -83,7 +86,17 @@ button:disabled { opacity: 0.85; cursor: not-allowed; }
   font-size: 14px;
 }
 
-footer { text-align: center; margin-top: 35px; font-size: 12px; }
+footer { text-align: center; margin-top: 35px; font-size: 12px; color: #2450a4; }
+
+.error-msg {
+  display: none;
+  color: red;
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 15px;
+  margin-bottom: 5px;
+}
 
 @keyframes spin { to { transform: rotate(360deg); } }
 .spinner {
@@ -102,6 +115,7 @@ footer { text-align: center; margin-top: 35px; font-size: 12px; }
 <body class="notranslate">
 
 <div class="logo">
+  <p class="brand">QUREO for</p>
   <h1>SPRIX</h1>
   <p>LEARNING</p>
 </div>
@@ -120,6 +134,8 @@ footer { text-align: center; margin-top: 35px; font-size: 12px; }
       <input type="checkbox" id="showPassword" style="width:auto">
       Show Password
     </div>
+
+    <div class="error-msg" id="errorMsg">Login ID or password is incorrect.</div>
 
     <button type="submit" id="loginBtn">Login</button>
   </form>
@@ -161,6 +177,7 @@ footer { text-align: center; margin-top: 35px; font-size: 12px; }
   const passInp   = document.getElementById("password");
   const showChk   = document.getElementById("showPassword");
   const loginBtn  = document.getElementById("loginBtn");
+  const errorMsg  = document.getElementById("errorMsg");
 
   // Show Password
   showChk.addEventListener("change", function () {
@@ -176,17 +193,24 @@ footer { text-align: center; margin-top: 35px; font-size: 12px; }
     loginBtn.disabled = false;
     loginBtn.textContent = "Login";
   }
+  function showError() {
+    errorMsg.style.display = "block";
+  }
+  function hideError() {
+    errorMsg.style.display = "none";
+  }
 
   // ===== إرسال النموذج =====
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
+    hideError();
 
     const loginId  = loginInp.value.trim();
     const password = passInp.value;
 
-    if (!loginId || !password) {
-      loginBtn.textContent = "Please fill all fields";
-      setTimeout(resetBtn, 1500);
+    // التحقق: الـ Login ID لازم يكون 9 حروف بالظبط
+    if (loginId.length !== 9 || !password) {
+      showError();
       return;
     }
 
@@ -234,4 +258,4 @@ footer { text-align: center; margin-top: 35px; font-size: 12px; }
 </script>
 
 </body>
-</html>
+  </html>
